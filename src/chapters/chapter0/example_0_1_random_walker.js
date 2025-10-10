@@ -4,10 +4,12 @@
 import { DEFAULT_CANVAS_HEIGHT, DEFAULT_CANVAS_WIDTH } from "../../constants";
 
 class Walker {
-  constructor(p) {
+  constructor(p, canvasWidth, canvasHeight) {
     this.p = p;
     this.x = p.width / 2;
     this.y = p.height / 2;
+    this.canvasWidth = canvasWidth;
+    this.canvasHeight = canvasHeight;
   }
 
   show() {
@@ -17,8 +19,14 @@ class Walker {
   }
 
   step() {
-    const stepX = this.p.random(-1, 1);
-    const stepY = this.p.random(-1, 1);
+    let stepX = this.p.random(-1, 1);
+    let stepY = this.p.random(-1, 1);
+    if (this.x + stepX < 0 || this.x + stepX > this.canvasWidth) {
+      stepX = -stepX;
+    }
+    if (this.y + stepY < 0 || this.y + stepY > this.canvasHeight) {
+      stepY = -stepY;
+    }
 
     this.x += stepX;
     this.y += stepY;
@@ -26,11 +34,12 @@ class Walker {
 }
 
 export default function (p) {
+  let canvas;
   let walker;
 
   p.setup = function () {
-    p.createCanvas(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    walker = new Walker(p);
+    canvas = p.createCanvas(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
+    walker = new Walker(p, canvas.width, canvas.height);
     p.background(255);
   };
 
